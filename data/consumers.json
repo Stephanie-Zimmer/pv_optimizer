@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Waschmaschine",
+    "duration_h": 3.0,
+    "power_kw": 2.0
+  },
+  {
+    "name": "Wallbox/E-Auto",
+    "duration_h": 4.0,
+    "power_kw": 3.7
+  },
+  {
+    "name": "Geschirrspüler",
+    "duration_h": 2.0,
+    "power_kw": 1.8
+  },
+  {
+    "name": "Pool",
+    "duration_h": 5.0,
+    "power_kw": 2.0
+  }
+]

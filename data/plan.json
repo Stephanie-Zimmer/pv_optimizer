@@ -1,0 +1,12 @@
+{
+  "planning_mode": "day",
+  "consumers": [
+    {
+      "name": "Waschmaschine",
+      "power_kw": 2000.0,
+      "runtime_h": 3.0,
+      "deadline": "15:00",
+      "enabled": true
+    }
+  ]
+}
