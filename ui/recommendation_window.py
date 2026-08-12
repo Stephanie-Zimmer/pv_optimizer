@@ -36,6 +36,23 @@ class RecommendationWindow:
         self.today_canvas = tk.Canvas(self.root, bg="white")
         self.today_canvas.pack(fill="both", expand=True, padx=8, pady=(0, 8))
 
+        table_frame = ttk.Frame(self.root)
+        table_frame.pack(fill="both", expand=False, padx=8, pady=(0, 8))
+
+        recommendation_frame = ttk.LabelFrame(table_frame, text="Empfehlungen")
+        recommendation_frame.pack(fill="both", expand=True, pady=0)
+
+        self.recommended_tree = ttk.Treeview(recommendation_frame, columns=("name", "recommendation"), show="headings", height=8)
+        self.recommended_tree.heading("name", text="Großverbraucher")
+        self.recommended_tree.heading("recommendation", text="Empfehlung")
+        self.recommended_tree.column("name", width=180, anchor="w")
+        self.recommended_tree.column("recommendation", width=220, anchor="w")
+        self.recommended_tree.pack(fill="both", expand=True, side="left", padx=6, pady=6)
+
+        rec_scroll = ttk.Scrollbar(recommendation_frame, orient="vertical", command=self.recommended_tree.yview)
+        self.recommended_tree.configure(yscrollcommand=rec_scroll.set)
+        rec_scroll.pack(side="right", fill="y")
+
         self.status_label = ttk.Label(self.root, text="Bereit")
         self.status_label.pack(fill="x", padx=8, pady=(0, 8))
 
@@ -158,15 +175,17 @@ class RecommendationWindow:
         self.today_canvas.create_line(chart_left, chart_bottom, chart_right, chart_bottom, fill="#999999")
         self.today_canvas.create_text((chart_left + chart_right) / 2, chart_bottom + 16, text="Stunde", anchor="n", font=(None, 8, "italic"))
 
-        y = 10
-        for s in schedule_res.get("schedule", []):
-            name = s.get("name")
-            start_hour = s.get("start_hour", 0)
-            finish_hour = s.get("finish_hour", 0)
-            icon = "☀️" if start_hour >= 6 and start_hour <= 18 else "🌙"
-            text = f"{icon} {name}: Start {start_hour}:00 — Ende {finish_hour}:00"
-            self.today_canvas.create_text(10, y + 20, text=text, anchor="w", font=(None, 10))
-            y += 18
+        self.recommended_tree.delete(*self.recommended_tree.get_children())
+
+        schedule = schedule_res.get("schedule", []) if schedule_res else []
+        schedule_map = {s.get("name"): s.get("start_hour") for s in schedule}
+
+        for planned in getattr(self, "planned_consumers", []):
+            name = planned.get("name", "")
+            start_hour = schedule_map.get(name)
+            start_text = f"{int(start_hour):02d}:00" if start_hour is not None else ""
+            recommendation = f"Start {start_text}" if start_text else "Keine Empfehlung"
+            self.recommended_tree.insert("", tk.END, values=(name, recommendation))
 
     def _show_error(self, msg: str):
         for child in self.root.winfo_children():

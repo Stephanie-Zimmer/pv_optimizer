@@ -5,7 +5,6 @@ Dieses Modul startet die Tkinter-GUI und stellt sicher, dass alle
 Submodule verfügbar sind. Der eigentliche Start erfolgt durch Aufruf
 von `main()` oder über die Kommandozeile.
 """
-#hallo Steve
 import os
 import sys
 import traceback
