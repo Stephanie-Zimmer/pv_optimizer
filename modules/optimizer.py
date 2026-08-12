@@ -103,7 +103,8 @@ def optimize_consumers(
                     continue
                 available_pv = pv_generation_kw[hour_index]
                 demand = power_kw
-                score += (available_pv - demand) ** 2
+                # Maximiere PV-Erzeugung: score negativ für hohe PV
+                score -= available_pv
             if best_score is None or score < best_score:
                 best_score = score
                 best_start_minute = candidate_start
